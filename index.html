@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WM-Spielvorschau (Beispiel) | tipmaster.de</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#hauptinhalt">Direkt zum Inhalt springen</a>
+
+  <div class="disclaimer-banner" role="note" aria-label="Hinweis zu Beispieldaten">
+    <strong>Fiktive Beispieldaten – keine echten Quoten oder Live-Fakten.</strong>
+    Diese Vorschau dient ausschließlich als lokales Gestaltungs- und Funktionsbeispiel für tipmaster.de.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">TM</span>
+        <div>
+          <p class="brand-name">tipmaster.de</p>
+          <p class="brand-sub">WM-Spielvorschau · Lokales Beispiel-Artefakt</p>
+        </div>
+      </div>
+      <span class="badge-fictional">Beispielpartie</span>
+    </div>
+  </header>
+
+  <main id="hauptinhalt" class="container">
+    <article class="match-card" aria-labelledby="spiel-titel">
+      <header class="match-header">
+        <p class="match-meta">WM-Beispielgruppe A · Spieltag 2 · Anstoß: 18:00 Uhr (fiktiv) · Stadion: Beispiel-Arena</p>
+        <h1 id="spiel-titel" class="match-title">
+          <span class="team-name">Deutschland</span>
+          <span class="vs" aria-label="gegen">vs.</span>
+          <span class="team-name">Niederlande</span>
+        </h1>
+        <p class="match-note">Beispiel-Ansetzung zur Darstellung der Vorschau-Ansicht. Keine reale Terminierung.</p>
+      </header>
+
+      <section class="section" aria-labelledby="vergleich-titel">
+        <h2 id="vergleich-titel" class="section-title">Teamvergleich &amp; Letzte 5 Spiele (fiktiv)</h2>
+        <div class="comparison-grid">
+          <div class="team-panel" id="panel-home">
+            <h3 class="team-heading">Deutschland (Beispiel)</h3>
+            <p class="team-summary" id="home-summary"></p>
+            <div class="form-strip" id="home-form" role="list" aria-label="Form Deutschland, letzte 5 Beispielspiele"></div>
+            <dl class="stat-list">
+              <div><dt>Tore (5 Spiele)</dt><dd>9 : 4</dd></div>
+              <div><dt>Ballbesitz Ø</dt><dd>58 %</dd></div>
+              <div><dt>Ecken Ø</dt><dd>6,2</dd></div>
+            </dl>
+          </div>
+
+          <div class="team-panel" id="panel-away">
+            <h3 class="team-heading">Niederlande (Beispiel)</h3>
+            <p class="team-summary" id="away-summary"></p>
+            <div class="form-strip" id="away-form" role="list" aria-label="Form Niederlande, letzte 5 Beispielspiele"></div>
+            <dl class="stat-list">
+              <div><dt>Tore (5 Spiele)</dt><dd>7 : 5</dd></div>
+              <div><dt>Ballbesitz Ø</dt><dd>54 %</dd></div>
+              <div><dt>Ecken Ø</dt><dd>5,4</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="quoten-titel">
+        <h2 id="quoten-titel" class="section-title">Simulierte Spielquoten (Beispiel)</h2>
+        <div class="odds-grid">
+          <div class="odd-box">
+            <span class="odd-label">1 · Heimsieg (DE)</span>
+            <strong class="odd-value">2,35</strong>
+          </div>
+          <div class="odd-box">
+            <span class="odd-label">X · Unentschieden</span>
+            <strong class="odd-value">3,20</strong>
+          </div>
+          <div class="odd-box">
+            <span class="odd-label">2 · Auswärtssieg (NL)</span>
+            <strong class="odd-value">2,95</strong>
+          </div>
+        </div>
+        <p class="odds-disclaimer">Fiktive Beispieldaten – keine echten Quoten oder Live-Fakten.</p>
+      </section>
+
+      <section class="section simulator-section" aria-labelledby="simulator-titel">
+        <div class="simulator-head">
+          <h2 id="simulator-titel" class="section-title">Interaktiver Tipp-Simulator (fiktiv)</h2>
+          <p class="simulator-intro">
+            Gib einen Tipp ein und berechne fiktive Punkte gegen ein festes Beispielergebnis
+            (<strong>Deutschland 2 : 1 Niederlande</strong>).
+          </p>
+        </div>
+
+        <form id="tipp-form" class="tipp-form" novalidate>
+          <fieldset class="score-fieldset">
+            <legend class="sr-only">Dein fiktiver Spieltipp</legend>
+            <div class="score-inputs">
+              <div class="field">
+                <label for="score-home">Tore Deutschland</label>
+                <input id="score-home" name="scoreHome" type="number" min="0" max="20" step="1" value="2" inputmode="numeric" required>
+              </div>
+              <span class="score-colon" aria-hidden="true">:</span>
+              <div class="field">
+                <label for="score-away">Tore Niederlande</label>
+                <input id="score-away" name="scoreAway" type="number" min="0" max="20" step="1" value="1" inputmode="numeric" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="button-row">
+            <button type="submit" class="btn btn-primary">Punkte simulieren</button>
+            <button type="button" id="btn-toggle-example" class="btn btn-secondary" aria-pressed="false">
+              Anderes Beispiel (1:1)
+            </button>
+            <button type="button" id="btn-reset" class="btn btn-ghost">Zurücksetzen</button>
+          </div>
+        </form>
+
+        <div id="simulator-result" class="simulator-result" role="status" aria-live="polite" aria-atomic="true">
+          Trage deinen fiktiven Tipp ein und wähle „Punkte simulieren“, um die Beispielwertung zu sehen.
+        </div>
+
+        <div class="rules-panel">
+          <button type="button" id="btn-rules" class="rules-toggle" aria-expanded="false" aria-controls="rules-content">
+            Beispiel-Punktesystem anzeigen
+          </button>
+          <div id="rules-content" class="rules-content" hidden>
+            <ul>
+              <li><strong>4 Punkte:</strong> Exaktes Ergebnis richtig getippt</li>
+              <li><strong>3 Punkte:</strong> Richtige Tordifferenz (inkl. Unentschieden mit anderem Spielstand)</li>
+              <li><strong>2 Punkte:</strong> Richtige Tendenz (Sieg / Niederlage)</li>
+              <li><strong>0 Punkte:</strong> Abweichende Tendenz</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer container">
+    <p>Lokales Demo-Artefakt für tipmaster.de · Alle Zahlen, Zeiten und Begegnungen sind frei erfunden und nicht veröffentlicht.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
